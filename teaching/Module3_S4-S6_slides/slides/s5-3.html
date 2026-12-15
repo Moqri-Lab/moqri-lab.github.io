@@ -1,0 +1,17 @@
+<section id="s5-3">
+<h2>Age accuracy and mortality prediction are different things</h2>
+<div class="fig">
+<div class="bars" style="width:1120px">
+<p style="font-size:34px;font-weight:600;color:#3D4456;margin-bottom:8px">Hazard ratio (HR) for death</p>
+<div class="bar" style="grid-template-columns:480px 1fr 110px"><p class="barlabel">Horvath · trained on age</p><div class="track"><div class="fill" style="width:25.0%;animation-delay:0.00s"></div></div><p class="val">1.50</p></div>
+<div class="bar" style="grid-template-columns:480px 1fr 110px"><p class="barlabel">Hannum · trained on age</p><div class="track"><div class="fill" style="width:39.0%;animation-delay:0.12s"></div></div><p class="val">1.78</p></div>
+<div class="bar" style="grid-template-columns:480px 1fr 110px"><p class="barlabel">PhenoAge · trained on health</p><div class="track"><div class="fill" style="width:58.0%;animation-delay:0.24s"></div></div><p class="val">2.16</p></div>
+<div class="bar" style="grid-template-columns:480px 1fr 110px"><p class="barlabel">GrimAge2 · trained on death</p><div class="track"><div class="fill hi" style="width:78.5%;animation-delay:0.36s"></div></div><p class="val">2.57</p></div>
+<p class="caption">Per standard deviation of each clock, adjusted for age. HR 1 = no added risk</p></div>
+<div class="side" style="width:420px">
+<p class="big" style="font-size:52px;line-height:1.15">Mortality clocks are better at predicting diseases of aging</p>
+</div>
+</div>
+<p class="source">Ying … <b>Moqri</b>, Gladyshev, Nature Aging 2025 (Biolearn)</p>
+<aside>Remember that ELOVL2 tracks age but not survival. The same is true for whole clocks. When we compared many clocks in the same large group of people, how well a clock guessed age had almost nothing to do with how well it predicted death. The first clocks, trained to guess age, predict death the least. Newer clocks, trained on health outcomes and death, predict it the best. So clocks trained on mortality are better at predicting death and the diseases of aging. If you’re choosing a clock, choose it for the outcome you care about, not for how well it guesses age.</aside>
+</section>

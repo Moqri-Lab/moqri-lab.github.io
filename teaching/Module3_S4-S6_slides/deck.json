@@ -1,0 +1,62 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "s4-title",
+  "createdOnFiles": {
+    "at": "2026-12-15T01:56:37Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "eb-garamond": {
+      "family": "EB Garamond",
+      "href": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&display=swap"
+    },
+    "public-sans": {
+      "family": "Public Sans",
+      "href": "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "s4-title",
+    "s4-1",
+    "s4-elovl2",
+    "s4-rna",
+    "s4-2",
+    "s4-3",
+    "s5-title",
+    "s5-1",
+    "s5-4",
+    "s5-3",
+    "s4-5",
+    "s6-3",
+    "s6-title",
+    "s6-1",
+    "s6-fda",
+    "s6-5",
+    "s6-chal",
+    "s6-4"
+  ],
+  "sections": {
+    "s4": {
+      "description": "S4: the omics toolkit beyond methylation",
+      "start": "s4-title"
+    },
+    "s5": {
+      "description": "S5: predictive scores, clocks and polygenic scores",
+      "start": "s5-title"
+    },
+    "s6": {
+      "description": "S6: is any of it ready?",
+      "start": "s6-title"
+    }
+  },
+  "title": "Measuring aging: omics, scores and readiness (Module 3, S4–S6)"
+}

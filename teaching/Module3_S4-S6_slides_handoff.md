@@ -6,6 +6,8 @@
 - **Deck:** a Claude Slides artifact, 18 slides, 16:9. Link: https://claude.ai/artifact/1jEKV55NMx71mEGbYF6zZs. Anyone with the link can view it.
 - **Audience:** general. The speaker notes are a spoken script and the slides are background.
 
+- **Source files:** the deck's slide files, in their original format, are in the `Module3_S4-S6_slides/` folder next to this file.
+
 ## What I'd like you to check
 1. **Story:** does the script work as one story for a general audience? The thread is "one blood sample → how fast you're aging → is any of it ready to use?"
 2. **Accuracy:** check every claim and number on the slides against the sources. The list of unverified items is below.

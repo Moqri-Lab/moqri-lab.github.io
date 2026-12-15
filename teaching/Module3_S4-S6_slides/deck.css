@@ -1,0 +1,72 @@
+:root {
+  --ink: #1B2033;
+  --paper: #FAF8F5;
+  --sand: #EFEBE4;
+  --crimson: #A51C30;
+  --body: #3D4456;
+  --muted: #5F6474;
+  --light: #F3EEE6;
+  --lightbody: #C9CDD8;
+}
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Public Sans', Arial, sans-serif;
+  padding: 112px 128px 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+section h1, section h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+section h1 { font-size: 96px; line-height: 1.05; }
+section h2 { font-size: 60px; line-height: 1.12; }
+section p { font-size: 28px; line-height: 1.4; margin: 0; color: var(--body); }
+
+section .source {
+  position: absolute;
+  left: 128px;
+  bottom: 60px;
+  width: 1664px;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+section.dark { background: var(--ink); justify-content: center; }
+section.dark h1 { color: var(--light); }
+section.dark p { color: var(--lightbody); }
+
+/* Figure area fills the space under the title */
+.fig {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+}
+.fig img { object-fit: contain; }
+.fig .side { width: 520px; display: flex; flex-direction: column; gap: 20px; }
+.fig .side p { font-size: 28px; }
+.fig .side .big {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 88px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--crimson);
+}
+.caption { font-size: 30px; color: var(--muted); text-align: center; }
+
+/* Bar chart */
+.bars { display: flex; flex-direction: column; gap: 32px; width: 1500px; }
+.bar { display: grid; grid-template-columns: 420px 1fr 140px; align-items: center; gap: 24px; }
+.bar .barlabel { font-size: 30px; color: var(--ink); font-weight: 600; }
+.bar .track { height: 64px; background: var(--sand); }
+.bar .fill { height: 64px; background: var(--muted); animation: grow 0.8s ease both; transform-origin: left; }
+.bar .fill.hi { background: var(--crimson); }
+.bar .val { font-size: 40px; font-weight: 700; color: var(--ink); }
+@keyframes grow { from { transform: scaleX(0); } }
