@@ -1,0 +1,1 @@
+So far we’ve talked about what we can measure. Now the question is how we turn all those measurements into a single number you can act on. Two tools do this: genetic risk scores, built from your DNA, and aging clocks, built from your blood.
