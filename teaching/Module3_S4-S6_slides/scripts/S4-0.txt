@@ -1,0 +1,1 @@
+Imagine you could take one blood sample and learn how fast you’re aging, not just how old you are. That’s the promise behind biomarkers of aging. To get there, we measure different layers of molecules in the blood: DNA methylation, RNA and proteins. For each one, I’ll ask two simple questions: how well does it track age, and how well does it predict health?

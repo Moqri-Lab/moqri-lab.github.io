@@ -1,0 +1,1 @@
+A polygenic risk score and a protein clock are built in the same way. You take many small signals, many DNA variants or many proteins, give each one a weight, and add them up into one number. The big difference is that your genetic score is fixed for life, while your protein age can change, and you can measure it again.
