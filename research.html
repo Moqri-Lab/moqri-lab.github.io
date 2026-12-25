@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research · Moqri Lab</title>
+  <meta name="description" content="Current projects on Alzheimer’s disease and dementia, biomarkers of aging, and patient outcomes, including our APOE Alzheimer’s Risk Study." />
+  <link rel="canonical" href="https://moqri.bwh.harvard.edu/research/" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -16,61 +18,49 @@
     <a href="research.html">Research</a>
     <a href="people.html">People</a>
     <a href="publications.html">Publications</a>
-    <a href="contact.html">Contact</a
+    <a href="resources.html">Resources</a>
+    <a href="contact.html">Contact</a>
   </div>
 </nav>
 
 <div class="page">
+  <p class="site-notice">
+      Visit our updated site at
+      <a href="https://moqri.bwh.harvard.edu/research/">moqri.bwh.harvard.edu</a>.
+    </p>
   <div class="section-header">
     <h2>Research</h2>
     <span class="count" id="research-count"></span>
   </div>
-
   <div id="research-container"></div>
 </div>
 
 <footer>
-  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; moqri-lab.github.io
+  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; <a href="https://moqri.bwh.harvard.edu/">moqri.bwh.harvard.edu</a>
 </footer>
 
-<script src="assets/research.js"></script>
 <script src="assets/nav.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="assets/research.js"></script>
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const container = document.getElementById('research-container');
-  const countEl = document.getElementById('research-count');
-
-  countEl.textContent = `${RESEARCH.length} project${RESEARCH.length !== 1 ? 's' : ''}`;
-
-  if (RESEARCH.length === 0) {
-    container.innerHTML = '<div class="empty-state">Research areas coming soon</div>';
-  } else {
-    RESEARCH.forEach(r => {
-      const linkHtml = r.link
-        ? `<p style="margin-top:0.75rem;"><a href="${r.link}" target="_blank" rel="noopener"
-             style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.06em;color:var(--accent);text-transform:uppercase;">
-             Learn more →</a></p>`
-        : '';
-      const fundingHtml = r.funding && r.funding.length
-        ? `<div class="research-funding">
-             <span class="funding-label">Funding</span>
-             ${r.funding.map(f => f.link
-               ? `<a href="${f.link}" target="_blank" rel="noopener" class="funding-item">${f.name}</a>`
-               : `<span class="funding-item">${f.name}</span>`
-             ).join('')}
-           </div>`
-        : '';
-      container.innerHTML += `
-        <div class="research-item">
-          <span class="research-tag">${r.tag}</span>
-          <h3>${r.title}</h3>
-          <p>${r.description}</p>
-          ${fundingHtml}
-          ${linkHtml}
-        </div>`;
-    });
-  }
+  document.getElementById('research-count').textContent = `${RESEARCH.length} projects`;
+  let category = null;
+  document.getElementById('research-container').innerHTML = RESEARCH.map(r => {
+    const heading = r.category !== category ? `<h2 class="category">${r.category}</h2>` : '';
+    category = r.category;
+    return `${heading}
+      <div class="research-item">
+        ${r.tag ? `<span class="research-tag">${r.tag}</span>` : ''}
+        <h3>${r.title}</h3>
+        <p>${r.description}</p>
+        <p class="fund">${r.funding}</p>
+        <div class="research-funding">
+          <span class="funding-label">Learn more</span>
+          ${r.links.map(l => `<a href="${l.link}" target="_blank" rel="noopener" class="funding-item">${l.name}</a>`).join('')}
+        </div>
+        ${r.note ? `<p class="fund">${r.note}</p>` : ''}
+      </div>`;
+  }).join('');
 </script>
 </body>
 </html>

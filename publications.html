@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications · Moqri Lab</title>
+  <meta name="description" content="Papers and preprints from Moqri Lab since 2022 on biomarkers of aging, epigenetic clocks, Alzheimer’s disease and AI for biomedical research." />
+  <link rel="canonical" href="https://moqri.bwh.harvard.edu/publications/" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -16,57 +18,48 @@
     <a href="research.html">Research</a>
     <a href="people.html">People</a>
     <a href="publications.html">Publications</a>
-    <a href="contact.html">Contact</a
+    <a href="resources.html">Resources</a>
+    <a href="contact.html">Contact</a>
   </div>
 </nav>
 
 <div class="page">
+  <p class="site-notice">
+      Visit our updated site at
+      <a href="https://moqri.bwh.harvard.edu/publications/">moqri.bwh.harvard.edu</a>.
+    </p>
   <div class="section-header">
     <h2>Publications</h2>
     <span class="count" id="pub-count"></span>
   </div>
-
+  <div class="year-nav" id="year-nav"></div>
   <div id="pub-container"></div>
 </div>
 
 <footer>
-  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; moqri-lab.github.io
+  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; <a href="https://moqri.bwh.harvard.edu/">moqri.bwh.harvard.edu</a>
 </footer>
 
-<script src="assets/publications.js"></script>
 <script src="assets/nav.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="assets/publications.js"></script>
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const container = document.getElementById('pub-container');
-  const countEl = document.getElementById('pub-count');
-
-  const sorted = [...PUBLICATIONS].sort((a, b) => (b.year || 0) - (a.year || 0));
-
-  countEl.textContent = `${sorted.length} paper${sorted.length !== 1 ? 's' : ''}`;
-
-  if (sorted.length === 0) {
-    container.innerHTML = '<div class="empty-state">Publications coming soon</div>';
-  } else {
-    const linkLabels = { pdf: 'PDF', doi: 'DOI', biorxiv: 'bioRxiv', github: 'Code', website: 'Project', scholar: 'Scholar ↗' };
-    sorted.forEach(p => {
-      const linksHtml = Object.entries(p.links || {})
-        .filter(([, v]) => v)
-        .map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${linkLabels[k] || k}</a>`)
-        .join('');
-
-      container.innerHTML += `
-        <div class="pub-item">
-          <div>
-            <div class="pub-title">${p.title}</div>
-            <div class="pub-authors">${p.authors}</div>
-            <div class="pub-venue">${p.venue}</div>
-            ${linksHtml ? `<div class="pub-links">${linksHtml}</div>` : ''}
-          </div>
-          <div class="pub-year">${p.year}</div>
-        </div>`;
-    });
-  }
+  const linkLabels = { article: 'Article', preprint: 'Preprint', pubmed: 'PubMed', pdf: 'PDF', github: 'Code' };
+  const years = [...new Set(PUBLICATIONS.map(p => p.year))].sort((a, b) => b - a);
+  const inYear = y => PUBLICATIONS.filter(p => p.year === y);
+  document.getElementById('pub-count').textContent = `${PUBLICATIONS.length} entries`;
+  document.getElementById('year-nav').innerHTML = years.map(y => `<a href="#papers-${y}">${y} (${inYear(y).length})</a>`).join('');
+  document.getElementById('pub-container').innerHTML = years.map(y => `
+    <h2 class="category" id="papers-${y}">${y}</h2>
+    ${inYear(y).map(p => `
+      <div class="pub-item">
+        <div>
+          <div class="pub-title">${p.title}</div>
+          <div class="pub-authors">${p.authors}</div>
+          <div class="pub-venue">${p.venue}</div>
+          <div class="pub-links">${Object.entries(p.links).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${linkLabels[k] || k}</a>`).join('')}</div>
+        </div>
+      </div>`).join('')}`).join('');
 </script>
 </body>
 </html>
