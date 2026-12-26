@@ -1,93 +1,107 @@
 // ============================================================
-//  PEOPLE DATA  —  _data/people.js
+//  PEOPLE DATA  —  assets/people.js
 //
-//  To add yourself:
-//  1. Copy one of the entries below and add it to the array.
-//  2. Set your role to one of:
-//       "Principal Investigator" | "Postdoc" | "Gradute Student" | "Visiting Scholar" |
-//       "Master's Student" | "Undergraduate" | "Visiting Scholar" | "Alumni"
-//  3. Photo: add your image to assets/photos/ (square, ~300×300 px)
-//     and set photo: "assets/photos/your-name.jpg"
-//     OR leave photo: null for initials avatar.
-//  4. Links: include only what you have (website, github, twitter, scholar).
+//  To add someone, copy an entry and edit it.
+//  group: "Principal Investigator" | "Postdocs" | "Research Staff" | "Alumni"
+//  photo: "assets/photos/your-name.jpg" (square), or null for initials.
+//  links: include only what you have.
 // ============================================================
 
 const PEOPLE = [
   {
     name: "Mahdi Moqri, PhD, MBA",
+    group: "Principal Investigator",
     role: "Principal Investigator",
     photo: "assets/photos/mahdi-moqri.jpg",
     email: "mmoqri@bwh.harvard.edu",
-    bio: "Dr. Mahdi Moqri is a Harvard Medical School faculty member who researches the molecular mechanisms of aging using computational and omics approaches. He focuses on developing blood-based biomarkers for early detection of age-related diseases and co-directs the Biomarkers of Aging Consortium. He trained in computer science and informatics, and completed his postdoc at Stanford's Snyder Lab.",
+    bio: "Dr. Mahdi Moqri is a principal investigator, group lead and faculty member at Brigham and Women’s Hospital and <a href=\"https://hms.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Harvard Medical School</a>. He is an <a href=\"https://arpa-h.gov/explore-funding/programs/ehi\" target=\"_blank\" rel=\"noopener\">ARPA-H Emerging Health Innovator</a> and co-director of the Biomarkers Core at the <a href=\"https://pepper.bwh.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Boston Pepper Center</a>. His research integrates omics, bioinformatics, and computational methods to uncover molecular mechanisms of aging and develop approaches for early detection and prevention of age-related diseases. He is also the founding director of the <a href=\"https://www.agingconsortium.org/\" target=\"_blank\" rel=\"noopener\">Biomarkers of Aging Consortium</a>, where he helps lead efforts to develop blood-based biomarkers of aging using large-scale omics datasets and longitudinal biobank resources.",
     links: {
       website: "https://www.moqri.com",
       linkedin: "https://www.linkedin.com/in/mahdi-moqri/",
       github: "https://github.com/moqri",
-      scholar: "https://scholar.google.com/citations?hl=en&user=Lj-0SNIAAAAJ"
+      scholar: "https://scholar.google.com/citations?hl=en&user=Lj-0SNIAAAAJ",
+      catalyst: "https://connects.catalyst.harvard.edu/profiles/display/Person/218524",
     }
   },
 
   {
     name: "Mohammad Fili, PhD",
-    role: "Postdoc",
+    group: "Postdocs",
+    role: "Postdoctoral Research Fellow",
     photo: "assets/photos/mohammad-fili.jpg",
     email: "mfili@bwh.harvard.edu",
-    bio: "Dr. Mohammad Fili is a researcher in healthcare data analytics, with a focus on aging, cognition, and neurodegenerative diseases. His work lies at the intersection of clinical data science, artificial intelligence, machine learning, statistical and mathematical modeling, and optimization. His research uses large-scale electronic health records and biobank data to study disease progression, predict aging-related outcomes, and identify risk factors associated with cognitive aging and neurodegeneration. He develops and applies computational and machine-learning methods to generate clinically meaningful insights that support data-driven approaches to neurological and cognitive health.",
+    bio: "Dr. Mohammad Fili is a researcher in healthcare data analytics, with a focus on aging, cognition, and neurodegenerative diseases. His work uses large-scale electronic health records and biobank data to study disease progression, predict aging-related outcomes, and identify risk factors associated with cognitive aging and neurodegeneration.",
     links: {
       linkedin: "https://www.linkedin.com/in/mohammadfili/",
       github: "https://github.com/m-fili",
-      scholar: "https://scholar.google.com/citations?user=CcxTlXcAAAAJ&hl=en&inst=7575085548378563675"
+      scholar: "https://scholar.google.com/citations?user=CcxTlXcAAAAJ&hl=en&inst=7575085548378563675",
     }
   },
 
   {
-    name: "Yinjie Wu",
-    role: "Graduate Student",
-    photo: "assets/photos/yinjie-wu.png",
-    email: "yinjiewu@hsph.harvard.edu",
-    bio: "Yinjie Wu is a computational biology and quantitative genetics student at Harvard T.H. Chan School of Public Health. He trained in computer science and biology at McGill University before beginning his graduate work at Harvard. His current work uses large-scale omics and population datasets to study biological aging, with a focus on epigenetic biomarkers, long-read sequencing, and computational approaches for interpreting age-related molecular change.",
+    name: "Abdullah Al Bashit, PhD",
+    group: "Postdocs",
+    role: "Postdoctoral Research Fellow",
+    photo: "https://moqri.bwh.harvard.edu/wp-content/uploads/2026/11/Abdullah_Al_Bashit-opt.webp",
+    email: "abashit@bwh.harvard.edu",
+    bio: "Dr. Abdullah Al Bashit is a computational biomedical scientist whose research combines statistical signal processing, machine learning, and multi-omics integration to advance biomarker discovery and early disease detection. He now studies proteogenomic biomarkers for earlier and more affordable Alzheimer’s detection.",
     links: {
-      linkedin: "https://www.linkedin.com/in/yinjie-wu-752b85322/"
+      linkedin: "https://www.linkedin.com/in/abdullah-al-bashit/",
+      github: "https://github.com/abdullah-al-bashit",
+      scholar: "https://scholar.google.com/citations?user=w3KyQbkAAAAJ&hl=en",
+      website: "https://abdullah-al-bashit.github.io/",
     }
   },
 
   {
-    name: "Robbe Neirynck, MSc",
-    role: "Visiting Scholar",
-    photo: "assets/photos/robbe-neirynck.jpg",
-    email: "Robbe.Neirynck@UGent.be",
-    bio: "Robbe Neirynck, MSc, is a bioscience engineer trained in bioinformatics and biostatistics at Ghent University, Belgium. As a PhD researcher, he combines large-scale omics and population datasets with computational and statistical methods to investigate markers of biological aging. His work aims to support non-invasive, dynamic monitoring of organ health and improve early prediction of chronic and age-related disease risk. He currently focuses mainly on blood-based proteomic models.",
+    name: "Alondra Barron",
+    group: "Research Staff",
+    role: "Senior Research Assistant",
+    photo: "https://moqri.bwh.harvard.edu/wp-content/uploads/2026/11/Alondra_Barron-opt.webp",
+    email: "abarron3@bwh.harvard.edu",
+    bio: "Alondra Barron is a Senior Research Assistant at Brigham and Women’s Hospital with experience supporting oncology and Phase I–III clinical trials evaluating investigational treatments, vaccines, and medications. She joined the Moqri Lab in October 2026 and supports the Alzheimer’s Risk Study through participant recruitment, study coordination, and biospecimen collection and processing.",
     links: {
-      linkedin: "https://www.linkedin.com/in/robbeneirynck1/",
-      github: "https://github.com/RobbeNeirynck",
-      scholar: "https://scholar.google.com/citations?user=RQweptoAAAAJ&hl=en"
+      linkedin: "https://www.linkedin.com/in/alondra-b-567554205/",
     }
   },
 
   {
     name: "Rey Zafarnejad, PhD, MS",
-    role: "Research Trainee",
+    group: "Research Staff",
+    role: "Research Fellow",
     photo: "assets/photos/Rey_Zafarnejad.jpg",
     email: "rzafarnejad@bwh.harvard.edu",
-    bio: "Dr. Reyhaneh (Rey) Zafarnejad is a health economics and computational health science researcher at Brigham and Women’s Hospital, with expertise in decision science, real-world evidence, AI/ML, and healthcare data analytics. Her research focuses on using patient- and population-level data, together with emerging biomarkers, to identify high-risk individuals earlier and evaluate strategies for prevention, screening, and care delivery. Her prior work includes decision-analytic modeling for aging-related conditions and EHR-based early detection methods using longitudinal health markers. Her work aims to translate data-driven evidence into actionable, policy-relevant, and cost-effective healthcare strategies. Dr. Zafarnejad’s formal training is in systems engineering and health informatics, and she completed her postdoctoral fellowship training at Harvard Medical School.",
+    bio: "Dr. Reyhaneh (Rey) Zafarnejad is a health economics and computational health science researcher at Brigham and Women’s Hospital, with expertise in decision science, real-world evidence, AI/ML, and healthcare data analytics. Her work uses patient- and population-level data with emerging biomarkers to identify high-risk individuals earlier and evaluate prevention, screening, and care delivery strategies.",
     links: {
       linkedin: "https://www.linkedin.com/in/rey-zafarnejad/",
       github: "https://github.com/Rey-Zafarnejad",
-      scholar: "https://scholar.google.com/citations?user=7MUnt0EAAAAJ&hl=en&oi=ao"
+      scholar: "https://scholar.google.com/citations?user=7MUnt0EAAAAJ&hl=en&oi=ao",
+    }
+  },
+
+  {
+    name: "Robbe Neirynck, MSc",
+    group: "Alumni",
+    role: "Former Visiting Research Trainee",
+    photo: "assets/photos/robbe-neirynck.jpg",
+    email: "Robbe.Neirynck@UGent.be",
+    bio: "Robbe Neirynck is a bioscience engineer trained in bioinformatics and biostatistics at Ghent University. At Moqri Lab, he combined large-scale omics and population datasets with computational and statistical methods to investigate markers of biological aging, with a focus on blood-based proteomic models.",
+    links: {
+      linkedin: "https://www.linkedin.com/in/robbeneirynck1/",
+      github: "https://github.com/RobbeNeirynck",
+      scholar: "https://scholar.google.com/citations?user=RQweptoAAAAJ&hl=en",
+    }
+  },
+
+  {
+    name: "Yinjie Wu",
+    group: "Alumni",
+    role: "Former Graduate Student",
+    photo: "assets/photos/yinjie-wu.png",
+    email: "yinjiewu@hsph.harvard.edu",
+    bio: "Yinjie Wu joined the lab as a computational biology and quantitative genetics student at Harvard T.H. Chan School of Public Health. His work in the lab used large-scale omics and population datasets to study biological aging, with a focus on epigenetic biomarkers, long-read sequencing, and computational interpretation of age-related molecular change.",
+    links: {
+      linkedin: "https://www.linkedin.com/in/yinjie-wu-752b85322/",
     }
   }
-
-  // ── Example PhD student entry (remove or replace) ──────────
-  // {
-  //   name: "Jane Doe",
-  //   role: "Graduate Student",
-  //   photo: null,
-  //   bio: "Interested in aging clocks and multi-omics integration.",
-  //   links: {
-  //     website: "https://janedoe.com",
-  //     github: "https://github.com/janedoe",
-  //     twitter: "https://twitter.com/janedoe",
-  //     scholar: "#"
-  //   }
-  // },
 ];

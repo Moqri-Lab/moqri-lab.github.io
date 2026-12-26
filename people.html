@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>People · Moqri Lab</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Meet the Moqri Lab team, led by Dr. Mahdi Moqri at Brigham and Women’s Hospital and Harvard Medical School, and our alumni." />
+  <link rel="canonical" href="https://moqri.bwh.harvard.edu/people/" />
+  <link rel="stylesheet" href="assets/style.css?v=20261225" />
 </head>
 <body>
 
@@ -16,74 +18,59 @@
     <a href="research.html">Research</a>
     <a href="people.html">People</a>
     <a href="publications.html">Publications</a>
+    <a href="resources.html">Resources</a>
     <a href="contact.html">Contact</a>
   </div>
 </nav>
 
 <div class="page">
+  <p class="site-notice">
+      Visit our updated site at
+      <a href="https://moqri.bwh.harvard.edu/people/">moqri.bwh.harvard.edu</a>.
+    </p>
   <div class="section-header">
     <h2>People</h2>
-    <span class="count" id="people-count"></span>
   </div>
-
+  <p class="lead">Our team brings together computational biology, biomedical data science, health economics, multi-omics, and translational research.</p>
   <div id="people-container"></div>
 </div>
 
 <footer>
-  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; moqri-lab.github.io
+  &copy; <span id="yr"></span> Moqri Lab &nbsp;&middot;&nbsp; <a href="https://moqri.bwh.harvard.edu/">moqri.bwh.harvard.edu</a>
 </footer>
 
-<script src="assets/people.js"></script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=20261225"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="assets/people.js?v=20261225"></script>
 <script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
-
-  const container = document.getElementById('people-container');
-  const countEl = document.getElementById('people-count');
-
-  // Role sort order
-  const roleOrder = [
-  "Principal Investigator", "Postdoc", "PhD Student",
-  "Graduate Student", "Master's Student", "Undergraduate", "Visiting Scholar",
-  "Research Trainee", "Alumni"
-  ];
-
-  const sorted = [...PEOPLE].sort((a, b) =>
-    (roleOrder.indexOf(a.role) ?? 99) - (roleOrder.indexOf(b.role) ?? 99)
-  );
-
-  countEl.textContent = `${sorted.length} member${sorted.length !== 1 ? 's' : ''}`;
-
-  if (sorted.length === 0) {
-    container.innerHTML = '<div class="empty-state">Team members coming soon</div>';
-  } else {
-    const grid = document.createElement('div');
-    grid.className = 'people-grid';
-
-    sorted.forEach(p => {
-      const initials = p.name.split(' ').map(w => w[0]).slice(0, 2).join('');
-      const photoHtml = p.photo
+  const labels = { website: 'Website', linkedin: 'LinkedIn', github: 'GitHub', scholar: 'Scholar', catalyst: 'Catalyst' };
+  const card = p => `
+    <div class="person-card">
+      ${p.photo
         ? `<img class="person-photo" src="${p.photo}" alt="${p.name}" />`
-        : `<div class="person-photo">${initials}</div>`;
-
-      const linkLabels = { website: 'Web', github: 'GitHub', twitter: 'Twitter', scholar: 'Scholar', linkedin: 'LinkedIn' };
-      const linksHtml = Object.entries(p.links || {})
-        .filter(([, v]) => v && v !== '#')
-        .map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${linkLabels[k] || k}</a>`)
-        .join('');
-
-      grid.innerHTML += `
-        <div class="person-card">
-          ${photoHtml}
-          <div class="person-name">${p.name}</div>
-          <div class="person-role">${p.role}</div>
-          <div class="person-bio">${p.bio || ''}</div>
-          ${linksHtml ? `<div class="person-links">${linksHtml}</div>` : ''}
-        </div>`;
-    });
-
-    container.appendChild(grid);
-  }
+        : `<div class="person-photo">${p.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</div>`}
+      <div class="person-name">${p.name}</div>
+      <div class="person-role">${p.role}</div>
+      <div class="person-bio">${p.bio}</div>
+      <div class="person-links">
+        ${p.email ? `<a href="mailto:${p.email}">Email</a>` : ''}
+        ${Object.entries(p.links || {}).map(([k, v]) => `<a href="${v}" target="_blank" rel="noopener">${labels[k] || k}</a>`).join('')}
+      </div>
+    </div>`;
+  const join = `
+    <div class="person-card">
+      <div class="person-name">This Could Be You!</div>
+      <div class="person-role">Prospective Trainees &amp; Collaborators</div>
+      <div class="person-bio">Interested in AI for health, biomarkers, omics, EHR data, or healthy aging? Moqri Lab welcomes inquiries from motivated students, research trainees, postdocs, and collaborators.</div>
+      <div class="person-links"><a href="contact.html">Contact Us</a></div>
+    </div>`;
+  document.getElementById('people-container').innerHTML =
+    ['Principal Investigator', 'Postdocs', 'Research Staff', 'Alumni'].map(g => `
+      <h2 class="category">${g}</h2>
+      <div class="people-grid">
+        ${PEOPLE.filter(p => p.group === g).map(card).join('')}
+        ${g === 'Research Staff' ? join : ''}
+      </div>`).join('');
 </script>
 </body>
 </html>

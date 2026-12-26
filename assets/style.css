@@ -902,4 +902,82 @@ footer {
   color: var(--accent);
 }
 
+/* ── SYNC WITH moqri.bwh.harvard.edu, Dec 2026 ── */
+.site-notice,
+.hero p.site-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  max-width: 540px;
+  font-size: 1.1rem;
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+}
+.site-notice a, .hero p a, .lead a, .about-row a, .research-item p a, .person-bio a, .news a { color: var(--accent); }
+.page .site-notice { margin-bottom: 2.5rem; }
+footer a { color: inherit; }
 
+.lead { font-size: 1.15rem; max-width: 680px; margin-bottom: 2rem; }
+
+.category {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin: 3rem 0 1rem;
+  scroll-margin-top: 72px;
+}
+
+.research-item .fund { font-size: 0.88rem; margin-top: 0.6rem; }
+
+.about-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+.about-row h3 { font-size: 1.05rem; font-weight: 500; }
+.about-row p { color: var(--text-muted); max-width: 600px; }
+
+.news { list-style: none; }
+.news li {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1.5rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+.news-date { color: var(--text-muted); }
+
+.team-photo { margin: 0; }
+.team-photo img { display: block; width: 100%; height: auto; }
+.team-photo figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+.year-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.year-nav a { color: var(--accent); font-size: 0.95rem; }
+
+.resource-item { display: grid; grid-template-columns: 1fr 260px; gap: 2rem; align-items: start; }
+.resource-item img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+
+.person-links, .pub-links { flex-wrap: wrap; }
+.nav-inner { gap: 1.75rem; }
+
+@media (min-width: 900px) {
+  .home .hero-content { display: grid; grid-template-columns: 1fr 320px; column-gap: 2.5rem; align-items: start; }
+  .home .hero-content > * { grid-column: 1; }
+  .home .hero-content > .team-photo { grid-column: 2; grid-row: 2 / span 5; }
+  .home .hero-content > .site-notice { grid-column: 1 / -1; max-width: none; }
+}
+
+@media (max-width: 860px) {
+  nav { padding: 0.75rem 1.25rem; }
+  .nav-inner { height: auto; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+  .nav-brand { flex-basis: 100%; }
+  .category { scroll-margin-top: 110px; }
+}
+
+@media (max-width: 600px) {
+  .hero-content { padding: 1rem 0 0; }
+  .about-row, .news li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .resource-item { grid-template-columns: 1fr; gap: 1rem; }
+}
